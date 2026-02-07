@@ -20,6 +20,7 @@ passport.use(
         const existingUserId = await User.findOne({ googleId: profile.id });
 
         if (existingUserId) {
+            return done(null, existingUserId);
           console.log("User already exists", existingUserId);
         }
         const newUserId = await User.create({
